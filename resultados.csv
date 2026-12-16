@@ -1,1 +1,102 @@
-id,decision,total,moneda,detalle,borrador_id
+"id","decision","total","moneda","detalle","borrador_id"
+"DEMO-001","DERIVAR","","","BORRADOR INTERNO - NO ENVIAR
+Prospecto: Ana
+Decisión: DERIVAR
+Motivo: Unexpected end of JSON input
+Alcance sugerido (revisar): 
+Preguntas: 
+Fuentes: 
+Revisión humana obligatoria.",""
+"DEMO-001","PROPUESTA","650","USD","BORRADOR INTERNO - NO ENVIAR
+Prospecto: Ana
+Decisión: PROPUESTA
+Motivo: La consulta está claramente definida y se cuenta con los datos esenciales (número de páginas y formulario) para ofrecer el servicio de web institucional del catálogo.
+Alcance sugerido (revisar): Desarrollo de una web institucional de 5 páginas, diseño responsive, integración de formulario de contacto y SEO técnico básico.
+Preguntas: 
+WEB01 - Web institucional: USD 650
+Total referencial USD 650 (impuestos y condiciones pendientes)
+Fuentes: KB02, KB06
+Revisión humana obligatoria.","BORRADOR-DEMO-02"
+"7","DERIVAR","","","Entrada incompleta o inválida. Revisar manualmente.",""
+"DEMO-002","PROPUESTA","350","USD","BORRADOR INTERNO - NO ENVIAR
+Prospecto: Carlos
+Decisión: PROPUESTA
+Motivo: El prospecto solicita una landing page, servicio presente en el catálogo (LAND01). Se requiere información adicional para definir alcance y confirmar integración básica de WhatsApp.
+Alcance sugerido (revisar): Landing page
+Preguntas: ¿Cuál es la oferta o mensaje principal que deseas destacar en la landing?; ¿Cuántas secciones o bloques visuales estimas necesarios?; ¿Dispones de textos, imágenes y logotipo para la página?; ¿Cuál es el número de teléfono de WhatsApp que debe enlazarse?; ¿Deseas incluir algún formulario adicional o solo el enlace a WhatsApp?; ¿Hay alguna preferencia de colores o estilo visual?
+LAND01 - Landing page: USD 350
+Total referencial USD 350 (impuestos y condiciones pendientes)
+Fuentes: KB03, KB06
+Revisión humana obligatoria.","BORRADOR-DEMO-04"
+"DEMO-003","DERIVAR","","","BORRADOR INTERNO - NO ENVIAR
+Prospecto: Lucia
+Decisión: DERIVAR
+Motivo: Sin evidencia RAG verificable
+Alcance sugerido (revisar): 
+Preguntas: 
+Fuentes: 
+Revisión humana obligatoria.",""
+"DEMO-004","PROPUESTA","830","USD","BORRADOR INTERNO - NO ENVIAR
+Prospecto: Roberto
+Decisión: PROPUESTA
+Motivo: La consulta del prospecto coincide con los servicios de Web institucional (WEB01) y SEO local inicial (SEO01) descritos en el catálogo y respaldados por la documentación interna.
+Alcance sugerido (revisar): Modernización de la web institucional de 5 páginas, optimización de velocidad y actualización del formulario de contacto, con inclusión de SEO local inicial para potenciar la generación de consultas.
+Preguntas: 
+WEB01 - Web institucional: USD 650
+SEO01 - SEO local inicial: USD 180
+Total referencial USD 830 (impuestos y condiciones pendientes)
+Fuentes: KB02, KB01
+Revisión humana obligatoria.","BORRADOR-DEMO-06"
+"DEMO-005","PROPUESTA","830","USD","BORRADOR INTERNO - NO ENVIAR
+Prospecto: Roberto
+Decisión: PROPUESTA
+Motivo: Datos suficientes y servicios claros en catálogo para cubrir la solicitud.
+Alcance sugerido (revisar): Modernización y optimización de la web institucional de 5 páginas, mejora de velocidad y formulario de contacto, más implementación de SEO local inicial.
+Preguntas: 
+WEB01 - Web institucional: USD 650
+SEO01 - SEO local inicial: USD 180
+Total referencial USD 830 (impuestos y condiciones pendientes)
+Fuentes: KB02, KB01
+Revisión humana obligatoria.","BORRADOR-DEMO-07"
+"DEMO-006","DERIVAR","","","BORRADOR INTERNO - NO ENVIAR
+Prospecto: Lucia
+Decisión: DERIVAR
+Motivo: Unexpected token '¡', ""¡Hola, Luc""... is not valid JSON
+Alcance sugerido (revisar): 
+Preguntas: 
+Fuentes: 
+Revisión humana obligatoria.",""
+"DEMO-006","DERIVAR","","","BORRADOR INTERNO - NO ENVIAR
+Prospecto: Lucia
+Decisión: DERIVAR
+Motivo: Unexpected token 'H', ""Hola Lucía""... is not valid JSON
+Alcance sugerido (revisar): 
+Preguntas: 
+Fuentes: 
+Revisión humana obligatoria.",""
+"DEMO-007","PEDIR_DATOS","","","BORRADOR INTERNO - NO ENVIAR
+Prospecto: Lucia
+Decisión: PEDIR_DATOS
+Motivo: La consulta es ambigua y faltan datos esenciales para determinar el servicio más adecuado para mejorar la presencia en internet.
+Alcance sugerido (revisar): 
+Preguntas: ¿Cuál es el objetivo principal que desea lograr con su presencia online (ventas, generación de leads, información institucional, etc.)?; ¿Cuenta actualmente con algún sitio web o página de destino?; ¿Qué tipo de negocio tiene y cuál es su público objetivo?
+Fuentes: 
+Revisión humana obligatoria.","BORRADOR-DEMO-10"
+"DEMO-008","DERIVAR","","","BORRADOR INTERNO - NO ENVIAR
+Prospecto: Ana
+Decisión: DERIVAR
+Motivo: Sin evidencia RAG verificable
+Alcance sugerido (revisar): 
+Preguntas: 
+Fuentes: 
+Revisión humana obligatoria.",""
+"DEMO-009","PROPUESTA","650","USD","BORRADOR INTERNO - NO ENVIAR
+Prospecto: Ana
+Decisión: PROPUESTA
+Motivo: Se dispone de la información requerida y de la normativa interna para generar una propuesta adecuada al requerimiento del cliente.
+Alcance sugerido (revisar): Web institucional de 5 páginas informativas, con diseño responsive, formulario de contacto y SEO técnico básico. El cliente aportará los textos e imágenes necesarios.
+Preguntas: 
+WEB01 - Web institucional: USD 650
+Total referencial USD 650 (impuestos y condiciones pendientes)
+Fuentes: KB02, KB06, KB01
+Revisión humana obligatoria.","BORRADOR-DEMO-12"
