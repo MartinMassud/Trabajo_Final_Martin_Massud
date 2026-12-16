@@ -43,6 +43,7 @@ flowchart TD
   G[Groq GPT-OSS 120B] -. modelo .-> A
   A -. herramienta .-> B[Supabase Vector Store]
   F[OpenAI Embeddings] -.-> B
+  Q[Structured Output Parser] -. esquema JSON .-> A
   A --> K[Validar y calcular] --> I{Crear borrador}
   I -- Sí --> J[Gmail Draft] --> T[Resultado Gmail] --> R
   I -- No --> R
@@ -71,7 +72,7 @@ El modelo principal probado es `openai/gpt-oss-120b` vía Groq, temperatura 0, h
 | Gmail | En caso de error continúa y deja constancia de ausencia de borrador. |
 | Registro final | Si falla Sheets, revisar el historial antes de reintentar; no hay transacción ni deduplicación. |
 
-La versión actual verifica IDs KB en observation de los pasos de buscar_conocimiento para PROPUESTA y ARCHIVAR; PEDIR_DATOS no exige RAG si solo solicita aclaraciones. No es una prueba semántica de cada afirmación. Es una protección básica y requiere revisión humana. Para uso productivo conviene validar `observation` directamente, exigir tipos de datos estrictos, preservar causas originales de errores, evitar duplicados, aplicar límites de frecuencia y endurecer la validación de URL. El agente recibe el contexto del prospecto, incluido su email; conviene excluir identificadores innecesarios en producción. La primera prueba ambigua derivó el caso. En DEMO-007 se validó PEDIR_DATOS sin presupuesto, con preguntas concretas y borrador registrado. ARCHIVAR tampoco fue probado. El catálogo y la auditoría son entradas de contexto, no autorizaciones comerciales.
+La versión actual verifica IDs KB en observation de los pasos de buscar_conocimiento para PROPUESTA y ARCHIVAR; PEDIR_DATOS no exige RAG si solo solicita aclaraciones. No es una prueba semántica de cada afirmación. Es una protección básica y requiere revisión humana. Para uso productivo conviene analizar la estructura de `observation` en lugar de buscar coincidencias textuales, exigir tipos de datos estrictos, preservar causas originales de errores, evitar duplicados, aplicar límites de frecuencia y endurecer la validación de URL. El agente recibe el contexto del prospecto, incluido su email; conviene excluir identificadores innecesarios en producción. La primera prueba ambigua derivó el caso. En DEMO-007 se validó PEDIR_DATOS sin presupuesto, con preguntas concretas y borrador registrado. ARCHIVAR no fue probado. El catálogo y la auditoría son entradas de contexto, no autorizaciones comerciales.
 
 ## 5. Resultados de pruebas reales
 
@@ -83,10 +84,15 @@ La versión actual verifica IDs KB en observation de los pasos de buscar_conocim
 | Webhook de prueba no registrado | HTTP 404 | Resuelto activando escucha antes del POST |
 | Datos de prueba fijados | Entrada inválida, DERIVAR sin agente ni precio | Validación verificada; se eliminaron los datos fijados |
 | DEMO-002, Carlos, Webhook autenticado | PROPUESTA, LAND01, USD 350, KB03/KB06, preguntas adicionales e ID de borrador | Exitosa |
-| DEMO-003, Lucía, consulta ambigua | DERIVAR por falta de evidencia RAG verificable; sin precio ni borrador | Seguridad verificada; PEDIR_DATOS pendiente |
-| DEMO-004, Roberto, web existente | PageSpeed HTTP 429; auditoría no disponible; rama Gmail y registro ejecutados | Contingencia verificada; score real no obtenido |
+| DEMO-003, Lucía, consulta ambigua | DERIVAR por falta de evidencia RAG verificable; sin precio ni borrador | Contingencia inicial; corregida en DEMO-007 |
+| DEMO-004, Roberto, web existente | PageSpeed HTTP 429; auditoría no disponible; PROPUESTA WEB01 + SEO01, USD 830, KB02/KB01 y borrador registrado | Contingencia inicial; auditoría corregida en DEMO-005 |
+| DEMO-005, Roberto | PageSpeed autenticado, performance móvil 77/100; PROPUESTA WEB01 + SEO01, USD 830, KB02/KB01 y borrador registrado | Exitosa |
+| DEMO-006, Lucía (dos ejecuciones) | Salidas no JSON; DERIVAR sin importe ni borrador | Contingencia verificada |
+| DEMO-007, Lucía | PEDIR_DATOS, tres preguntas, sin importe y con borrador registrado | Exitosa |
+| DEMO-008, Ana | PROPUESTA del modelo sin llamada RAG; el validador la convierte en DERIVAR sin importe | Control de seguridad verificado |
+| DEMO-009, Ana | PROPUESTA WEB01, USD 650, KB02/KB06/KB01 y borrador registrado | Regresión exitosa según registro exportado |
 
-El registro exportado posteriormente confirma DEMO-004 y DEMO-005: USD 830, WEB01 y SEO01, con borradores registrados. La primera ejecución fallida registró `Unexpected end of JSON input`, no la causa original de Gateway. Los resultados de prueba no constituyen presupuestos reales.
+El registro exportado contiene 12 ejecuciones: cinco propuestas, una solicitud de datos y seis derivaciones. La traza completa de DEMO-009 no se volvió a inspeccionar; el resultado registrado acredita que pasó el validador, no una auditoría semántica independiente. La primera ejecución fallida registró `Unexpected end of JSON input`, no la causa original de Gateway. Los resultados de prueba no constituyen presupuestos reales.
 
 ## 6. Instalación y reproducción
 
@@ -99,9 +105,28 @@ El registro exportado posteriormente confirma DEMO-004 y DEMO-005: USD 830, WEB0
 
 ## 7. Evidencias y entrega
 
-Las capturas disponibles corresponden a ejecuciones reales compartidas durante el desarrollo. Revisar y agregar a `capturas/` la evidencia de recuperación `observation` si todavía no se incorporó. Los archivos de esta carpeta deben compartirse en Drive con permiso de lectura, nunca las cuentas ni credenciales. Si se pide un repositorio adicional, publicar únicamente copias sanitizadas. No es necesario publicar el workflow n8n para entregar.
+Las evidencias disponibles están en [capturas/](capturas/). El repositorio incluye los workflows importables, el SQL, la base de conocimiento, el prompt, los CSV y la planilla de demostración. [resultados.csv](resultados.csv) contiene el registro actualizado de las 12 ejecuciones. El docente debe vincular sus propias credenciales para reproducirlas; no es necesario publicar el webhook de n8n.
 
-## 8. System Prompt completo (extraído del export definitivo)
+### Inventario de capturas publicadas
+
+- [01-indexacion-rag-exitosa.png.png](capturas/01-indexacion-rag-exitosa.png.png)
+- [02-verificacion-supabase.png](capturas/02-verificacion-supabase.png)
+- [03-ejecucion-integral-exitosa.png](capturas/03-ejecucion-integral-exitosa.png)
+- [05-borrador-gmail.png](capturas/05-borrador-gmail.png)
+- [06-agente-consulta-rag.png](capturas/06-agente-consulta-rag.png)
+- [13-ejecucion-webhook-exitosa.png](capturas/13-ejecucion-webhook-exitosa.png)
+- [14-resultados-pruebas-integrales.png](capturas/14-resultados-pruebas-integrales.png)
+- [15-consulta-ambigua.png](capturas/15-consulta-ambigua.png)
+- [16-ejecucion-pagespeed.png](capturas/16-ejecucion-pagespeed.png)
+- [17-manejo-error-pagespeed-429.png](capturas/17-manejo-error-pagespeed-429.png)
+- [18-pagespeed-auditoria-exitosa.png](capturas/18-pagespeed-auditoria-exitosa.png)
+- [20-validacion-pedir-datos.png](capturas/20-validacion-pedir-datos.png)
+
+La captura separada del JSON de DEMO-007 (19) no figura en la carpeta; su resultado está documentado en la captura 20 y en el CSV. El inventario verifica la presencia de archivos, no una nueva inspección visual de su contenido.
+
+## 8. System Prompt de la versión probada
+
+Se conserva literalmente el prompt del workflow exportado para reproducibilidad. El encabezado de la regla RAG quedó concatenado a PEDIR_DATOS y la enumeración de decisiones está incompleta. El esquema del parser y el validador implementan las cuatro decisiones; una revisión futura del prompt requerirá nuevas pruebas.
 
 ```text
 Sos el consultor comercial interno de PixelOne. Respondé en español rioplatense profesional, claro y sin promesas.
@@ -147,6 +172,12 @@ La única excepción a la consulta obligatoria de RAG es PEDIR_DATOS cuando solo
 Esta regla tiene prioridad sobre cualquier instrucción anterior relativa a la recuperación de conocimiento.
 ```
 
+## 9. Conclusión
+
+El prototipo demuestra la viabilidad de automatizar la preparación de propuestas comerciales mediante un agente con recuperación de conocimiento, catálogo autorizado, auditoría web opcional y registro trazable. Las pruebas documentan tanto respuestas correctas como fallos controlados: cuando no existe evidencia suficiente o el formato no es válido, el workflow evita emitir un importe no autorizado. La incorporación del parser estructurado permitió validar PEDIR_DATOS, y DEMO-009 confirma en el registro la recuperación de la ruta PROPUESTA tras los ajustes.
+
+Bajo los supuestos ficticios del caso de negocio, el sistema podría liberar 12 horas mensuales y recuperar la inversión estimada en 1,40 meses. Estas cifras son proyecciones, no resultados medidos en producción. Para una implantación comercial se deberá validar ARCHIVAR, ampliar los casos límite, reforzar la trazabilidad y gestionar costos, privacidad, frecuencia y duplicados. La aprobación humana y el envío al cliente permanecen fuera de la automatización.
+
 ## Referencias técnicas
 
 - https://docs.n8n.io/integrations/builtin/cluster-nodes/root-nodes/n8n-nodes-langchain.agent/
@@ -154,28 +185,3 @@ Esta regla tiene prioridad sobre cualquier instrucción anterior relativa a la r
 - https://console.groq.com/docs/
 - https://supabase.com/docs/guides/ai
 - https://developers.google.com/speed/docs/insights/v5/get-started
-
-### Capturas incluidas en este paquete
-
-- `capturas/03-ejecucion-integral-exitosa.png`
-- `capturas/05-borrador-gmail.png`
-- `capturas/06-agente-consulta-rag.png`
-- `capturas/13-ejecucion-webhook-exitosa.png`
-- `capturas/14-resultados-pruebas-integrales.png`
-- `capturas/15-consulta-ambigua.png`
-- `capturas/16-ejecucion-pagespeed.png`
-- `capturas/17-manejo-error-pagespeed-429.png`
-
-Las capturas del canvas fueron recortadas para omitir la barra de dirección y la navegación de la cuenta. El contenido de ejecución se conserva. Agregar las capturas de indexación, consulta SQL, error Gateway y observación RAG que guardó el alumno, ocultando información privada.
-
-## Actualización de pruebas — 16 de diciembre de 2026
-
-| Caso | Resultado observado |
-|---|---|
-| DEMO-005 | PageSpeed autenticado: performance 77/100 en móvil; PROPUESTA USD 830 registrada. |
-| DEMO-006 | Dos respuestas no JSON; DERIVAR sin importe. |
-| DEMO-007 | PEDIR_DATOS; tres preguntas, sin importe, borrador registrado. |
-| DEMO-008 | DERIVAR: sin evidencia RAG verificable; sin importe. |
-| DEMO-009 | PROPUESTA WEB01 USD 650; fuentes KB02, KB06, KB01 y borrador registrado. |
-
-El registro de Google Sheets exportado confirma estos resultados. No se volvió a inspeccionar la traza completa de DEMO-009. Se agregó Structured Output Parser, validación de salida objeto/texto y verificación de fuentes en observation; el catálogo no cuenta como fuente RAG. El System Prompt publicado reproduce exactamente la exportación probada, aunque el último bloque quedó concatenado a la regla PEDIR_DATOS y parte de la versión redactada previamente no está presente. No se corrigió sin nueva prueba. ARCHIVAR y otros casos límite permanecen pendientes. Las capturas adicionales de indexación, SQL, auditoría exitosa y PEDIR_DATOS pueden incorporarse posteriormente. El archivo Excel anterior es una plantilla; los resultados actualizados se incluyen en resultados.csv.
